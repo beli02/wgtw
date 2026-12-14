@@ -1,0 +1,17 @@
+[Unit]
+Description=WGTW scoped relay ingress and single-peer IPv4 exit
+Requires=wgtw-wireguard.service
+After=wgtw-wireguard.service
+Before=wgtw-relay-first.service
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /opt/wgtw/bin/relay_first_network.py start
+ExecStop=/usr/bin/python3 /opt/wgtw/bin/relay_first_network.py stop
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=CAP_NET_ADMIN

@@ -1,0 +1,52 @@
+# Xcode preview target for the WGTW connection screen.
+#
+# Self-contained: the screen, the preview app and fake state. It deliberately
+# pulls in no production files, so Canvas can never break because the backend
+# changed. Regenerate after adding files:
+#   cd tools/wgtw_mac_app/preview && xcodegen
+name: WGTWPreview
+options:
+  bundleIdPrefix: net.wgtw.dev
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+targets:
+  WGTWPreview:
+    type: application
+    platform: macOS
+    sources:
+      - path: ConnectionScreen.swift
+      - path: PreviewApp.swift
+      - path: PreviewFixtures.swift
+      - path: ConnectionPreviews.swift
+      - path: CaptureSupport.swift
+    settings:
+      base:
+        PRODUCT_NAME: WGTWPreview
+        PRODUCT_BUNDLE_IDENTIFIER: net.wgtw.dev.preview
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: WGTW Preview
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: YES
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_PREVIEWS: YES
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "26.0"
+        COMBINE_HIDPI_IMAGES: YES
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+schemes:
+  WGTWPreview:
+    build:
+      targets:
+        WGTWPreview: all
+    run:
+      config: Debug

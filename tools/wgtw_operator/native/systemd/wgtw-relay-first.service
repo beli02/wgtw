@@ -1,0 +1,23 @@
+[Unit]
+Description=WGTW persistent relay-first listeners
+After=network-online.target wgtw-wireguard.service wgtw-network.service
+Requires=wgtw-wireguard.service wgtw-network.service
+
+[Service]
+Type=simple
+UMask=0077
+User=wgtw
+Group=wgtw
+ExecStart=/usr/bin/python3 /opt/wgtw/bin/relay_first_server.py --config /opt/wgtw/config/relay-first-server.cfg --runtime /opt/wgtw/bin/wgtw_runtime --mux /opt/wgtw/bin/wgtw_parallel_mux --lanes 40
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

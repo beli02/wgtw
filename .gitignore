@@ -1,0 +1,24 @@
+/build/
+/.cache/
+.DS_Store
+/vk link/
+**/__pycache__/
+**/build/
+**/build_asan/
+/research/wgtw-lab/snapshot/
+/Testing/
+
+# Xcode user state (preview project)
+xcuserdata/
+*.xcuserstate
+
+# Private operator material — never commit
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+call-link
+workspace-invite
+profiles.json
+*.dmg

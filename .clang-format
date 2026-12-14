@@ -1,0 +1,10 @@
+BasedOnStyle: WebKit
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 0
+AlignAfterOpenBracket: BlockIndent
+BinPackArguments: false
+BinPackParameters: false
+AllowAllParametersOfDeclarationOnNextLine: false
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: Never

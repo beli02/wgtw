@@ -1,0 +1,20 @@
+From RFC 8656 §12/§12.2: TURN channel numbers are valid only in the range
+0x4000..0x4FFF; values 0x5000..0x7FFF are reserved and must be rejected by the
+relay with 400 Bad channel number. Pinned reTurn randomly selected across the
+full 0x4000..0x7FFF span, so ~75% of its ChannelBind requests used an invalid
+channel number and failed intermittently.
+
+Source pin: resiprocate@370265880cf96cb67361aca3a9cddaf64c084720
+File: reTurn/ChannelManager.hxx
+Scope: only MAX_CHANNEL_NUM (0x7FFF -> 0x4FFF). MIN_CHANNEL_NUM, wrap logic,
+notices, revision and all unrelated dependency code are unchanged.
+
+--- a/reTurn/ChannelManager.hxx
++++ b/reTurn/ChannelManager.hxx
+@@ -8,5 +8,5 @@
+ 
+ #define MIN_CHANNEL_NUM 0x4000
+-#define MAX_CHANNEL_NUM 0x7FFF
++#define MAX_CHANNEL_NUM 0x4FFF
+ 
+ class ChannelManager
